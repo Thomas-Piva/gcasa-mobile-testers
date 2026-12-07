@@ -50,13 +50,11 @@ prova solo le pagine che non chiedono l'accesso. `CLAUDE_CODE_OAUTH_TOKEN` (il m
 
 Tutto ciò che si può leggere (schermate, referti, log) è cifrato con `results_public.pem` prima del caricamento,
 perché i log di un repo pubblico sono pubblici. La chiave privata resta su questo computer, in
-`~/.mobile-agent-testers/`, e non va mai nel repo. Una volta sola, prima del primo giro, dalla cartella del repo:
+`~/.mobile-agent-testers/Thomas-Piva_gcasa-mobile-testers.pem` (permessi 600), e non va mai nel repo.
 
-```bash
-./setup.sh     # coppia di chiavi, secret ARTIFACT_PASSPHRASE, results_public.pem sul main
-```
-
-Il workflow si rifiuta di partire finché `results_public.pem` è ancora quello del modello.
+**Già fatto il 07/12:** la coppia di chiavi, il secret `ARTIFACT_PASSPHRASE` e `results_public.pem` sul main (non serve lanciare
+`./setup.sh`, che farebbe le stesse cose e al massimo salterebbe quello che c'è). Il workflow si rifiuta di partire se
+`results_public.pem` è ancora quello del modello.
 
 ## Lanciare il giro
 
