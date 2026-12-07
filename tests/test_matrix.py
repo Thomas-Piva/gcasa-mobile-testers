@@ -278,6 +278,12 @@ class GCasa(unittest.TestCase):
         for words in ("Read only", "type.py --secret email", "type.py --secret password", "Italian"):
             self.assertIn(words, brief)
 
+    def test_the_brief_tells_a_small_box_from_a_small_target(self):
+        # The reports of the first giro called «Password dimenticata?» (box 150×21, reach 45 × 162) a defect: the box is what the phone reads.
+        brief = (ROOT / "briefs/gcasa.md").read_text(encoding="utf-8")
+        for words in ("44 × 44", "you measured the box", "cosmetic"):
+            self.assertIn(words, brief)
+
 
 class Personas(unittest.TestCase):
     def test_ids_are_unique_and_simple(self):

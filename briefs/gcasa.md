@@ -37,6 +37,10 @@ On every screen look for: cut or overlapping text, buttons under the bottom bar 
 smaller than a thumb, sideways scrolling, empty states that say nothing, loading that never ends, words in
 English in an Italian page, dates and euros not written the Italian way (1.234,50 €).
 With large text (your device name says «large text») also say, for each page, what is cut or pushed off screen.
+A target is too small when the area a thumb can hit is under 44 × 44 px. The element list gives you the box, and the page often
+makes the hit area wider than the box (a link 21 px tall can have 45 px of reach above and below it). So when a box is small and
+nothing crowds it, report it as «cosmetic» and write in the finding that you measured the box (for example «box 150×21 px»); call it
+«minor» or worse only when the neighbouring controls leave no room for a thumb, or the tap missed.
 
 ## Budget and report
 - About 60 actions, then write the report. If you run short, drop the pages that matter least to your persona.
