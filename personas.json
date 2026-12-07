@@ -214,5 +214,45 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "gcasa-and-piccolo",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 27, reads Italian, works from a small Android phone between calls and wants the next call to be one tap away.",
+    "goal": "Start the day: see what is due today, open a contact and read its card, check the agenda, without changing anything.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-and-testo-grande",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses an Android phone with large text because small print tires his eyes.",
+    "goal": "Read the Home, the open deals and the properties of the agency and say whether everything is readable at large text, without changing anything.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Pixel 7, Chrome (Chromium), large text (page at 130 %)", "emulate": "Pixel 7", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-ios-piccolo",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses a small iPhone and checks deals and properties between two viewings.",
+    "goal": "Check the open deals (Trattative) and the properties, open one of each and read its card, without changing anything.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-ios-testo-grande",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency, 52, reads Italian, uses an iPhone with large text and is careful with every tap.",
+    "goal": "Go through the Home, the contacts and the agenda and say whether every label and button stays readable and reachable at large text, without changing anything.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 15 Pro Max, Safari (WebKit), large text (page at 130 %)", "emulate": "iPhone 15 Pro Max", "theme": "light", "text_scale": 1.3}
   }
 ]

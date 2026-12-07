@@ -10,6 +10,10 @@ from the element under it (touch-action respected), with script (scripts/web/pag
 Env for serve: WEB_URL, WEB_DEVICE (a Playwright device name: iPhones run on WebKit, Android
 phones on Chromium), LOCALE, GEO "lat,lon", THEME, REDUCE_MOTION, INCREASE_CONTRAST,
 BLOCK_HOSTS, RECORD_VIDEO, PERSONA. WEB_PORT (default 9333) for both sides.
+Also for serve (GCasa): TEXT_SCALE (1.3 = the page zoomed to 130 %: the site sees a phone that many times
+narrower, as with large text), READ_ONLY=true (a request that writes to the site under test is refused, but
+for the paths that match the regex WRITE_ALLOW: the sign-in), LOGIN_EMAIL and LOGIN_PASSWORD (the test account,
+typed by `type.py --secret email|password`: the agent never reads their values).
 Requests and WebSockets to BLOCK_HOSTS are aborted; a link that tried to open one is reported with
 its URL. Playwright routes only see the first URL of a redirect: the workflow also blocks the hosts
 in /etc/hosts and the firewall.
@@ -39,6 +43,35 @@ def host_blocked(url, hosts):
     """True if the URL's host is one of hosts or a subdomain of one (a final dot changes nothing)."""
     host = (urlsplit(url).hostname or "").lower().rstrip(".")
     return any(host == h or host.endswith("." + h) for h in (x.lower().rstrip(".") for x in hosts))
+
+
+def scaled_device(device, scale):
+    """The same phone with the page zoomed by `scale` (1.3 = 130 %): the site sees a viewport that many times
+    smaller in CSS pixels, drawn with that many times the pixels per CSS pixel, as a browser at that zoom does."""
+    if scale == 1:
+        return device
+    out = dict(device)
+    for key in ("viewport", "screen"):
+        if key in device:
+            out[key] = {side: round(size / scale) for side, size in device[key].items()}
+    if "device_scale_factor" in device:
+        out["device_scale_factor"] = device["device_scale_factor"] * scale
+    return out
+
+
+def text_scale(env):
+    """TEXT_SCALE of the env as a number (1 when unset), between 0.5 and 3."""
+    try:
+        scale = float(env.get("TEXT_SCALE") or 1)
+    except ValueError:
+        scale = 0
+    if not 0.5 <= scale <= 3:
+        raise SystemExit(f"TEXT_SCALE must be a number from 0.5 to 3, not {env.get('TEXT_SCALE')!r}")
+    return scale
+
+
+SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
+SECRETS = {"email": "LOGIN_EMAIL", "password": "LOGIN_PASSWORD"}
 
 
 def numbers(args):
@@ -77,8 +110,12 @@ class Browser:
     def __init__(self, pw, env):
         device = dict(pw.devices[env.get("WEB_DEVICE", "iPhone 15")])
         self.engine = device.pop("default_browser_type")
+        device = scaled_device(device, text_scale(env))
         self.hosts = env.get("BLOCK_HOSTS", "").split()
         self.home = (urlsplit(env["WEB_URL"]).hostname or "").lower()
+        self.read_only = env.get("READ_ONLY") == "true"
+        self.write_allow = re.compile(env["WRITE_ALLOW"]) if env.get("WRITE_ALLOW") else None
+        self.refused = set()
         self.events, self.pages, self.blocked_link = {}, [], False
         lat, _, lon = env.get("GEO", "48.8566,2.3522").partition(",")
         opts = dict(
@@ -90,6 +127,8 @@ class Browser:
             geolocation={"latitude": float(lat), "longitude": float(lon)},
             permissions=["geolocation"],
         )
+        if self.read_only:
+            opts["service_workers"] = "block"  # a worker's own requests would not pass through the guard below
         if env.get("RECORD_VIDEO") == "true":
             opts.update(
                 record_video_dir=f"results/{env.get('PERSONA', 'web')}/video", record_video_size=device["viewport"]
@@ -100,6 +139,8 @@ class Browser:
             blocked = lambda url: host_blocked(url, self.hosts)  # noqa: E731
             self.context.route(blocked, self._block)
             self.context.route_web_socket(blocked, lambda ws: ws.close())
+        if self.read_only:
+            self.context.route(lambda url: host_blocked(url, [self.home]), self._guard)
         self._watch(self.context.new_page(), opened=False)
         self.context.on("page", self._watch)  # after the first page: only tabs the site opens
         try:
@@ -129,6 +170,18 @@ class Browser:
         if route.request.is_navigation_request():
             self.note(f"link to a blocked host, not loaded: {route.request.url}")
             self.blocked_link = True  # a new tab opened only for it stays empty (close_empty_tabs)
+        route.abort("blockedbyclient")
+
+    def _guard(self, route):
+        """READ_ONLY: what writes to the site under test (anything but GET, HEAD, OPTIONS) is refused, except the
+        paths of WRITE_ALLOW. The agent is told, so it does not report the refusal as a bug of the site."""
+        request = route.request
+        path = urlsplit(request.url).path
+        if request.method in SAFE_METHODS or (self.write_allow and self.write_allow.search(path)):
+            route.fallback()
+            return
+        self.refused.add(request)
+        self.note(f"write refused by the test, which is read-only (not a bug of the site): {request.method} {path}")
         route.abort("blockedbyclient")
 
     def close_empty_tabs(self):
@@ -163,7 +216,7 @@ class Browser:
 
     def _failed(self, request):
         # A load the page or a navigation cancelled is not a failure; nor is a host blocked on purpose
-        if host_blocked(request.url, self.hosts) or re.search(r"cancel|abort", request.failure or "", re.I):
+        if request in self.refused or host_blocked(request.url, self.hosts) or re.search(r"cancel|abort", request.failure or "", re.I):
             return
         self.note(f"request failed ({request.failure}): {request.url}")
 
@@ -292,6 +345,20 @@ class Browser:
             p.keyboard.insert_text(a[0])
         else:
             p.keyboard.press("Backspace")
+        return {"ok": True, "focused": True}
+
+    def cmd_type_secret(self, a):
+        """Types the test account (LOGIN_EMAIL or LOGIN_PASSWORD of the env of serve) into the focused field.
+        The answer never carries the value: the agent knows which one it typed, not what it is."""
+        name = SECRETS.get(a[0] if a else "")
+        if name is None:
+            return {"error": "secret takes email or password"}
+        value = os.environ.get(name, "")
+        if not value:
+            return {"error": "there is no test account for this phone: report it and test the pages that need no sign-in"}
+        if not self.page.evaluate(SELECT_FOCUSED_JS):
+            return {"ok": False, "focused": False}
+        self.page.keyboard.insert_text(value)
         return {"ok": True, "focused": True}
 
     def do(self, cmd, args):

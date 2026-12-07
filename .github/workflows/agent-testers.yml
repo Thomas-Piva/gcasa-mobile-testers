@@ -9,17 +9,17 @@ on:
   workflow_dispatch:
     inputs:
       android_personas:
-        description: Android personas from personas.json (comma-separated, all = every Android persona, none = skip Android)
-        default: "anna,malik"
-      ios_personas:
-        description: iOS personas from personas.json (comma-separated, all = every iOS persona, none = skip iOS)
-        default: "clara,jonas"
-      web_personas:
-        description: Web personas from personas.json, a phone's browser on web_url (comma-separated, all = every web persona, none = skip the web)
+        description: Android personas from personas.json (comma-separated, all = every Android persona, none = skip Android). GCasa is a web app, so none
         default: "none"
+      ios_personas:
+        description: iOS personas from personas.json (comma-separated, all = every iOS persona, none = skip iOS). GCasa is a web app, so none
+        default: "none"
+      web_personas:
+        description: Web personas from personas.json, a phone's browser on web_url (comma-separated, all = every web persona, none = skip the web). GCasa - 2 Android (Chromium) and 2 iPhone (WebKit), a small phone and a large text each
+        default: "gcasa-and-piccolo,gcasa-and-testo-grande,gcasa-ios-piccolo,gcasa-ios-testo-grande"
       web_url:
         description: "Address of the site or web app for the web personas (https://...)"
-        default: ""
+        default: "https://16-22-176-49.sslip.io"
       app_dir:
         description: App folder (where package.json is)
         default: demo-app
@@ -51,8 +51,8 @@ on:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
         default: ""
       brief:
-        description: Agent brief file
-        default: AGENT_BRIEF.md
+        description: Agent brief file (GCasa - briefs/gcasa.md, read only, the six pages, the report in Italian)
+        default: briefs/gcasa.md
       bug_report:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
@@ -64,7 +64,7 @@ on:
         default: ""
       block_hosts:
         description: Hosts the app must not reach during tests (analytics, ads), space-separated
-        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com"
+        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com wa.me api.whatsapp.com web.whatsapp.com whatsapp.com"
       record_video:
         description: Record each phone's screen (encrypted with the results)
         type: boolean
@@ -546,6 +546,17 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           BLOCK_HOSTS: ${{ inputs.block_hosts }}
           RECORD_VIDEO: ${{ inputs.record_video }}
+          # GCasa: the large text of a persona (the page zoomed), and a run that cannot write to the site
+          # (READ_ONLY refuses every request but GET, HEAD and OPTIONS; only the sign-in of Better Auth passes).
+          TEXT_SCALE: ${{ matrix.text_scale }}
+          READ_ONLY: "true"
+          WRITE_ALLOW: '^/api/api/auth/sign-in/email$'
+          # The test account of the profile of this persona: only its pair reaches the job, and the browser types it
+          # (scripts/web/type.py --secret), so the agent never reads it. The secrets are made by hand at the release.
+          LOGIN_EMAIL: ${{ matrix.login == 'direzione' && secrets.GCASA_DIREZIONE_EMAIL || matrix.login == 'responsabile_commerciale' && secrets.GCASA_RESPONSABILE_COMMERCIALE_EMAIL || matrix.login == 'inside_sales' && secrets.GCASA_INSIDE_SALES_EMAIL || '' }}
+          LOGIN_PASSWORD: ${{ matrix.login == 'direzione' && secrets.GCASA_DIREZIONE_PASSWORD || matrix.login == 'responsabile_commerciale' && secrets.GCASA_RESPONSABILE_COMMERCIALE_PASSWORD || matrix.login == 'inside_sales' && secrets.GCASA_INSIDE_SALES_PASSWORD || '' }}
+          # A safety net per phone, not a target (the brief asks for about 60 actions): a run cut by it has no report.
+          MAX_BUDGET_USD: ${{ vars.MAX_BUDGET_USD || '1.5' }}
         run: bash scripts/web/run_agent.sh
 
       # The agent can Write (and the app's build code can write) to the workspace, and this step

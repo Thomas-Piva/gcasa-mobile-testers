@@ -117,6 +117,25 @@ class Matrix(unittest.TestCase):
                 self.assertNotEqual(out.returncode, 0)
                 self.assertIn("Unknown color_filter", out.stderr)
 
+    def test_web_text_scale_and_login_reach_the_row_and_reject_bad_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = {"platform": "web", "device": {"emulate": "Pixel 7", "name": "Pixel 7"}}
+            samples = [
+                {**base, "id": "plain"},
+                {**base, "id": "big", "login": "direzione", "device": {**base["device"], "text_scale": 1.3}},
+                {**base, "id": "bad_scale", "device": {**base["device"], "text_scale": 5}},
+                {**base, "id": "str_scale", "device": {**base["device"], "text_scale": "1.3"}},
+                {**base, "id": "bad_login", "login": "dirzione"},
+            ]
+            (Path(tmp) / "personas.json").write_text(json.dumps(samples), encoding="utf-8")
+            plain, big = rows("web", "plain,big", cwd=tmp)
+            self.assertEqual((plain["text_scale"], plain["login"]), ("1", ""))
+            self.assertEqual((big["text_scale"], big["login"]), ("1.3", "direzione"))
+            for pid, word in (("bad_scale", "text_scale"), ("str_scale", "text_scale"), ("bad_login", "login")):
+                out = matrix("web", pid, cwd=tmp)
+                self.assertNotEqual(out.returncode, 0, pid)
+                self.assertIn(f"Unknown {word}", out.stderr)
+
     def test_run_scripts_apply_the_accessibility_settings(self):
         ios = (ROOT / "scripts/ios/run_agent.sh").read_text(encoding="utf-8")
         android = (ROOT / "scripts/android/run_agent.sh").read_text(encoding="utf-8")
@@ -193,6 +212,67 @@ class Matrix(unittest.TestCase):
             used = set(re.findall(r"matrix\.([a-z_]+)", job(platform)))
             for row in rows(platform, "all"):
                 self.assertFalse(used - set(row), f"{platform} job reads {used - set(row)}, missing in {row}")
+
+
+def default_of(name):
+    """The default of one input of the workflow."""
+    return re.search(rf"\n      {name}:\n(?:        [a-z]+: .*\n)*?        default: \"?([^\n\"]*)\"?\n", WORKFLOW).group(1)
+
+
+class GCasa(unittest.TestCase):
+    """The run of the tester repo of GCasa: a web app, four phones, read only, a test account per profile."""
+
+    PHONES = ["gcasa-and-piccolo", "gcasa-and-testo-grande", "gcasa-ios-piccolo", "gcasa-ios-testo-grande"]
+    PROFILES = ["DIREZIONE", "RESPONSABILE_COMMERCIALE", "INSIDE_SALES"]
+
+    def test_default_run_is_the_four_web_phones_on_the_production_address(self):
+        self.assertEqual(default_of("web_personas").split(","), self.PHONES)
+        self.assertEqual((default_of("android_personas"), default_of("ios_personas")), ("none", "none"))
+        self.assertEqual(default_of("web_url"), "https://16-22-176-49.sslip.io")
+        self.assertEqual(default_of("brief"), "briefs/gcasa.md")
+        self.assertEqual(default_of("model"), "sonnet")
+        self.assertTrue((ROOT / "briefs/gcasa.md").is_file())
+
+    def test_two_android_and_two_iphone_each_one_small_and_one_with_large_text(self):
+        by_id = {r["persona"]: r for r in rows("web", ",".join(self.PHONES))}
+        self.assertEqual(list(by_id), self.PHONES)
+        engines = {"Galaxy S8": "chromium", "Pixel 7": "chromium", "iPhone 13 Mini": "webkit", "iPhone 15 Pro Max": "webkit"}
+        self.assertEqual(sorted(r["emulate"] for r in by_id.values()), sorted(engines))
+        self.assertEqual({p: r["text_scale"] for p, r in by_id.items()},
+                         {"gcasa-and-piccolo": "1", "gcasa-and-testo-grande": "1.3", "gcasa-ios-piccolo": "1", "gcasa-ios-testo-grande": "1.3"})
+
+    def test_every_profile_signs_in_with_at_least_one_phone(self):
+        logins = {r["login"] for r in rows("web", ",".join(self.PHONES))}
+        self.assertEqual(logins, {p.lower() for p in self.PROFILES})
+
+    def test_the_job_gets_the_account_of_its_profile_and_nothing_else(self):
+        web = job("web")
+        for profile in self.PROFILES:
+            for part in ("EMAIL", "PASSWORD"):
+                self.assertIn(f"secrets.GCASA_{profile}_{part}", web)
+        # one pair per job: LOGIN_EMAIL and LOGIN_PASSWORD, chosen by the profile of the matrix row
+        self.assertEqual(len(re.findall(r"^\s+LOGIN_(?:EMAIL|PASSWORD): ", web, re.M)), 2)
+        self.assertNotIn("GCASA_", "".join(l for l in WORKFLOW.splitlines() if "LOGIN_" not in l and "secrets.GCASA_" in l))
+        self.assertIn('READ_ONLY: "true"', web)
+        self.assertIn("sign-in/email", web)
+        self.assertEqual(sorted(set(re.findall(r"secrets\.(GCASA_[A-Z_]+)", WORKFLOW))),
+                         sorted(f"GCASA_{p}_{part}" for p in self.PROFILES for part in ("EMAIL", "PASSWORD")))
+
+    def test_the_agent_process_does_not_get_the_account_and_has_a_budget_net(self):
+        run = (ROOT / "scripts/web/run_agent.sh").read_text(encoding="utf-8")
+        self.assertIn("env -u LOGIN_EMAIL -u LOGIN_PASSWORD claude -p", run)
+        self.assertIn("--max-budget-usd", run)
+        self.assertIn("vars.MAX_BUDGET_USD", job("web"))
+
+    def test_messages_cannot_leave(self):
+        hosts = default_of("block_hosts").split()
+        for host in ("wa.me", "api.whatsapp.com", "web.whatsapp.com"):
+            self.assertIn(host, hosts)
+
+    def test_the_brief_says_read_only_and_types_the_account_through_the_browser(self):
+        brief = (ROOT / "briefs/gcasa.md").read_text(encoding="utf-8")
+        for words in ("Read only", "type.py --secret email", "type.py --secret password", "Italian"):
+            self.assertIn(words, brief)
 
 
 class Personas(unittest.TestCase):

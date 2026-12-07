@@ -6,6 +6,7 @@ import os
 
 COLOR_FILTERS = ("protanopia", "deuteranopia", "tritanopia")
 NETWORK_CONDITIONS = ("slow", "flaky")
+LOGIN_PROFILES = ("", "direzione", "responsabile_commerciale", "inside_sales")  # the profiles of GCasa ("" = no sign-in)
 
 platform = os.environ.get("PLATFORM", "android")
 wanted = [p.strip() for p in os.environ.get("PERSONAS", "").split(",") if p.strip()]
@@ -50,8 +51,15 @@ for pid in wanted:
                 f"Use one of: {', '.join(NETWORK_CONDITIONS)}."
             )
     if platform == "web":  # a mobile browser: Playwright device profile, see scripts/web/browser.py
+        scale = d.get("text_scale", 1)  # GCasa: the page zoomed, the phone's large text (scripts/web/browser.py scaled_device)
+        if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not 0.5 <= scale <= 3:
+            raise SystemExit(f"Unknown text_scale for {pid}: {scale!r}. Use a number from 0.5 to 3.")
+        login = p.get("login", "")  # GCasa: the profile whose test account (secrets GCASA_<LOGIN>_EMAIL and _PASSWORD) signs in
+        if login not in LOGIN_PROFILES:
+            raise SystemExit(f"Unknown login for {pid}: {login!r}. Use one of: {', '.join(p for p in LOGIN_PROFILES if p)}, or none.")
         row.update({"emulate": d.get("emulate", "iPhone 15"), "device": d.get("name", d.get("emulate", "iPhone 15")),
-                    "reduce_motion": "true" if d.get("reduce_motion") else "false"})
+                    "reduce_motion": "true" if d.get("reduce_motion") else "false",
+                    "text_scale": str(scale), "login": login})
     elif platform == "ios":
         row.update({"simulator": d.get("simulator", "iPhone 16"), "ios": str(d.get("ios", "18")),
                     "text_size": d.get("text_size", "large"),

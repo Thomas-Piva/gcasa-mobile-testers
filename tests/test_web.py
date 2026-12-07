@@ -149,6 +149,62 @@ class Gestures(unittest.TestCase):
             browser.numbers(["10", "x"])
 
 
+class LargeText(unittest.TestCase):
+    """GCasa: a phone with large text is the same phone with the page zoomed (TEXT_SCALE)."""
+
+    PHONE = {
+        "viewport": {"width": 412, "height": 839},
+        "screen": {"width": 412, "height": 915},
+        "device_scale_factor": 2.625,
+        "user_agent": "x",
+    }
+
+    def test_zoom_narrows_the_viewport_and_the_screen_and_keeps_the_pixels_of_the_glass(self):
+        big = browser.scaled_device(self.PHONE, 1.3)
+        self.assertEqual(big["viewport"], {"width": 317, "height": 645})
+        self.assertEqual(big["screen"], {"width": 317, "height": 704})
+        self.assertAlmostEqual(big["device_scale_factor"], 2.625 * 1.3)
+        self.assertEqual(big["user_agent"], "x")
+        self.assertEqual(self.PHONE["viewport"], {"width": 412, "height": 839}, "the device of Playwright is not changed")
+
+    def test_no_zoom_is_the_same_phone(self):
+        self.assertIs(browser.scaled_device(self.PHONE, 1), self.PHONE)
+
+    def test_text_scale_of_the_env(self):
+        self.assertEqual(browser.text_scale({}), 1)
+        self.assertEqual(browser.text_scale({"TEXT_SCALE": ""}), 1)
+        self.assertEqual(browser.text_scale({"TEXT_SCALE": "1.3"}), 1.3)
+        for bad in ("big", "0.1", "5", "nan"):
+            with self.subTest(bad), self.assertRaises(SystemExit):
+                browser.text_scale({"TEXT_SCALE": bad})
+
+
+class TestAccount(unittest.TestCase):
+    """GCasa: the browser types the test account, the agent gets an answer with no value in it."""
+
+    def ask(self, args, **env):
+        old = {k: os.environ.get(k) for k in ("LOGIN_EMAIL", "LOGIN_PASSWORD")}
+        for k in old:
+            os.environ.pop(k, None)
+        os.environ.update(env)
+        try:
+            return browser.Browser.__new__(browser.Browser).cmd_type_secret(args)
+        finally:
+            for k, v in old.items():
+                os.environ.pop(k, None)
+                if v is not None:
+                    os.environ[k] = v
+
+    def test_only_email_and_password_exist(self):
+        self.assertEqual(self.ask(["token"], LOGIN_EMAIL="a@b.test")["error"], "secret takes email or password")
+        self.assertEqual(self.ask([])["error"], "secret takes email or password")
+
+    def test_a_phone_with_no_account_says_so_and_tells_what_to_do(self):
+        for what in ("email", "password"):
+            self.assertIn("there is no test account for this phone", self.ask([what])["error"])
+        self.assertIn("there is no test account", self.ask(["password"], LOGIN_EMAIL="a@b.test")["error"])
+
+
 PAGES = {
     "index.html": """<!doctype html><meta name=viewport content="width=device-width">
 <body style="margin:0;font:16px sans-serif">
@@ -328,6 +384,104 @@ class RealBrowser(unittest.TestCase):
             for p in json.loads((ROOT / "personas.json").read_text(encoding="utf-8")):
                 if p["platform"] == "web":
                     self.assertIn(p["device"]["emulate"], pw.devices, p["id"])
+
+
+GCASA_PAGE = """<!doctype html><meta name=viewport content="width=device-width">
+<body style="margin:0;font:16px sans-serif"><p id=w></p>
+<label>E-mail <input id=e type=email style="width:200px;height:40px"></label>
+<label>Password <input id=p type=password style="width:200px;height:40px"></label>
+<button onclick="post('/api/api/auth/sign-in/email')" style="height:48px">Sign in</button>
+<button onclick="post('/api/contatti')" style="height:48px">Save</button>
+<button onclick="fetch('/api/contatti')" style="height:48px">Read</button>
+<script>w.textContent = 'w=' + innerWidth;
+const post = (path) => fetch(path, {method: 'POST', body: '{}'}).catch(() => {});</script></body>"""
+
+
+@unittest.skipUnless(
+    HAS_PLAYWRIGHT and os.environ.get("WEB_BROWSER_TEST") == "1",
+    "a real browser: WEB_BROWSER_TEST=1 with Playwright and its browsers installed",
+)
+class GCasaBrowser(unittest.TestCase):
+    """The phone of the tester repo of GCasa, on Chromium (the Android ones): large text, a read only run, the test account."""
+
+    def test_large_text_read_only_and_account(self):
+        posts = []
+
+        class Site(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                body = GCASA_PAGE.encode() if self.path == "/" else b"[]"
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html" if self.path == "/" else "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_POST(self):
+                posts.append(self.path)
+                self.send_response(200)
+                self.send_header("Content-Length", "2")
+                self.end_headers()
+                self.wfile.write(b"{}")
+
+            def log_message(self, *a):
+                pass
+
+        site = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Site)
+        threading.Thread(target=site.serve_forever, daemon=True).start()
+        tmp = Path(tempfile.mkdtemp())
+        env = dict(
+            os.environ,
+            WEB_PORT=str(free_port()),
+            WEB_DEVICE="Pixel 7",
+            WEB_URL=f"http://127.0.0.1:{site.server_address[1]}/",
+            RUNNER_TEMP=str(tmp),
+            TEXT_SCALE="1.3",
+            READ_ONLY="true",
+            WRITE_ALLOW=r"^/api/api/auth/sign-in/email$",
+            LOGIN_EMAIL="tester@example.test",
+            LOGIN_PASSWORD="s3cret-value-9",
+        )
+        srv = subprocess.Popen(
+            [sys.executable, "scripts/web/browser.py", "serve"], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        )
+        said = []
+
+        def tool(*a):
+            cmd = ["bash", *a] if a[0].endswith(".sh") else [sys.executable, *a]
+            r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+            said.append(r.stdout + r.stderr)
+            return r.stdout + r.stderr
+
+        try:
+            for _ in range(60):
+                if subprocess.run([sys.executable, "scripts/web/browser.py", "ping"], cwd=ROOT, env=env, capture_output=True).returncode == 0:
+                    break
+                time.sleep(1)
+            first = tool("scripts/web/screen.py", str(tmp), "01")
+            self.assertIn("w=317", first)  # 412 px at 130 %: the site sees 317 CSS pixels
+            tool("scripts/web/gesture.sh", "tap", *centre(first, '- field "E-mail'))
+            self.assertIn("typed", tool("scripts/web/type.py", "--secret", "email"))
+            tool("scripts/web/gesture.sh", "tap", *centre(first, '- field "Password'))
+            self.assertIn("typed", tool("scripts/web/type.py", "--secret", "password"))
+            typed = tool("scripts/web/screen.py", str(tmp), "02")
+            self.assertIn('value "tester@example.test"', typed)
+            self.assertIn('value "(hidden)"', typed)  # the password is never shown, not even to the agent
+            self.assertIn("secret takes email or password", tool("scripts/web/type.py", "--secret", "token"))
+            tool("scripts/web/gesture.sh", "tap", *centre(first, '- button "Sign in"'))
+            tool("scripts/web/gesture.sh", "tap", *centre(first, '- button "Save"'))
+            tool("scripts/web/gesture.sh", "tap", *centre(first, '- button "Read"'))
+            after = tool("scripts/web/screen.py", str(tmp), "03")
+            self.assertIn("write refused by the test", after)
+            self.assertIn("POST /api/contatti", after)
+            self.assertNotIn("sign-in", after.split("write refused")[1] if "write refused" in after else "")
+        finally:
+            subprocess.run([sys.executable, "scripts/web/browser.py", "stop"], cwd=ROOT, env=env, capture_output=True)
+            srv.wait(timeout=30)
+            site.shutdown()
+        self.assertEqual(posts, ["/api/api/auth/sign-in/email"], "only the sign-in reached the site; the save did not")
+        for out in said:
+            self.assertNotIn("s3cret-value-9", out)  # no tool ever printed the password
+        self.assertNotIn("tester@example.test", "".join(said[:1]))  # nor was it in the first screen
 
 
 if __name__ == "__main__":
