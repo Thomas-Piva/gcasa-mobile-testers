@@ -18,8 +18,8 @@ on:
         description: Web personas from personas.json, a phone's browser on web_url (comma-separated, all = every web persona, none = skip the web). GCasa - 2 Android (Chromium) and 2 iPhone (WebKit), a small phone and a large text each
         default: "gcasa-and-piccolo,gcasa-and-testo-grande,gcasa-ios-piccolo,gcasa-ios-testo-grande"
       web_url:
-        description: "Address of the site or web app for the web personas (https://...)"
-        default: "https://16-22-176-49.sslip.io"
+        description: "Address of the site or web app for the web personas (https://...). GCasa - the temporary copy with invented data, never the production address"
+        default: ""
       app_dir:
         description: App folder (where package.json is)
         default: demo-app
@@ -549,12 +549,15 @@ jobs:
           # GCasa: the large text of a persona (the page zoomed), and a run that cannot write to the site
           # (READ_ONLY refuses every request but GET, HEAD and OPTIONS; only the sign-in of Better Auth passes).
           TEXT_SCALE: ${{ matrix.text_scale }}
+          # The prova of GCasa opens signed in as the Direzione unless this cookie says that only a real sign-in counts:
+          # the phones start from the sign-in page and enter with the account of their profile.
+          COOKIES: "prova=fuori"
           READ_ONLY: "true"
           WRITE_ALLOW: '^/api/api/auth/sign-in/email$'
           # The test account of the profile of this persona: only its pair reaches the job, and the browser types it
           # (scripts/web/type.py --secret), so the agent never reads it. The secrets are made by hand at the release.
-          LOGIN_EMAIL: ${{ matrix.login == 'direzione' && secrets.GCASA_DIREZIONE_EMAIL || matrix.login == 'responsabile_commerciale' && secrets.GCASA_RESPONSABILE_COMMERCIALE_EMAIL || matrix.login == 'inside_sales' && secrets.GCASA_INSIDE_SALES_EMAIL || '' }}
-          LOGIN_PASSWORD: ${{ matrix.login == 'direzione' && secrets.GCASA_DIREZIONE_PASSWORD || matrix.login == 'responsabile_commerciale' && secrets.GCASA_RESPONSABILE_COMMERCIALE_PASSWORD || matrix.login == 'inside_sales' && secrets.GCASA_INSIDE_SALES_PASSWORD || '' }}
+          LOGIN_EMAIL: ${{ matrix.login == 'direzione' && secrets.GCASA_DIREZIONE_EMAIL || matrix.login == 'responsabile_commerciale' && secrets.GCASA_RESPONSABILE_COMMERCIALE_EMAIL || matrix.login == 'inside_sales' && secrets.GCASA_INSIDE_SALES_EMAIL || matrix.login == 'inside_sales_2' && secrets.GCASA_INSIDE_SALES_2_EMAIL || '' }}
+          LOGIN_PASSWORD: ${{ matrix.login == 'direzione' && secrets.GCASA_DIREZIONE_PASSWORD || matrix.login == 'responsabile_commerciale' && secrets.GCASA_RESPONSABILE_COMMERCIALE_PASSWORD || matrix.login == 'inside_sales' && secrets.GCASA_INSIDE_SALES_PASSWORD || matrix.login == 'inside_sales_2' && secrets.GCASA_INSIDE_SALES_2_PASSWORD || '' }}
           # A safety net per phone, not a target (the brief asks for about 60 actions): a run cut by it has no report.
           MAX_BUDGET_USD: ${{ vars.MAX_BUDGET_USD || '1.5' }}
         run: bash scripts/web/run_agent.sh

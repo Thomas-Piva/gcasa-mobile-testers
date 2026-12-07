@@ -248,7 +248,7 @@
   {
     "id": "gcasa-ios-testo-grande",
     "platform": "web",
-    "login": "inside_sales",
+    "login": "inside_sales_2",
     "profile": "Inside sales of a real estate agency, 52, reads Italian, uses an iPhone with large text and is careful with every tap.",
     "goal": "Go through the Home, the contacts and the agenda and say whether every label and button stays readable and reachable at large text, without changing anything.",
     "locale": "it-IT",

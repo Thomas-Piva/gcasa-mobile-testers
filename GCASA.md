@@ -8,17 +8,22 @@ WebKit con l'aspetto di un iPhone), non emulatori con l'app installata. Il giro 
 
 ## Cosa gira
 
-Indirizzo: `https://16-22-176-49.sslip.io`. Brief: [briefs/gcasa.md](briefs/gcasa.md), referto in italiano.
-Modello `sonnet`. Quattro telefoni, uno alla volta per profilo di GCasa:
+Indirizzo: **non è la produzione**. Il giro gira su una copia temporanea con i dati inventati della prova, raggiunta da un
+tunnel pubblico che dura quanto il giro: l'indirizzo si dà a ogni lancio (`-f web_url=https://…`) e non c'è un default,
+così un lancio senza indirizzo si ferma invece di andare in produzione. Brief: [briefs/gcasa.md](briefs/gcasa.md),
+referto in italiano. Modello `sonnet`. Quattro telefoni; due telefoni insieme non usano mai lo stesso account (si
+disconnetterebbero a vicenda), quindi Inside Sales ha due account:
 
 | Persona | Telefono | Motore | Testo | Profilo con cui entra |
 |---|---|---|---|---|
-| `gcasa-and-piccolo` | Galaxy S8 (360 px) | Chromium | normale | Inside Sales |
+| `gcasa-and-piccolo` | Galaxy S8 (360 px) | Chromium | normale | Inside Sales (Deborah, Morbegno) |
 | `gcasa-and-testo-grande` | Pixel 7 | Chromium | grande (pagina al 130 %) | Direzione |
 | `gcasa-ios-piccolo` | iPhone 13 Mini (375 px) | WebKit | normale | Responsabile Commerciale |
-| `gcasa-ios-testo-grande` | iPhone 15 Pro Max | WebKit | grande (pagina al 130 %) | Inside Sales |
+| `gcasa-ios-testo-grande` | iPhone 15 Pro Max | WebKit | grande (pagina al 130 %) | Inside Sales (Giorgia, Colico) |
 
-Ogni telefono guarda Home, Contatti, scheda del contatto, Agenda, Trattative e Immobili.
+Ogni telefono guarda Home, Contatti, scheda del contatto, Agenda, Trattative e Immobili. La prova si apre già entrata come
+Direzione: il workflow mette il cookie `prova=fuori` (`COOKIES`), così ogni telefono parte dalla pagina di accesso e
+entra con il suo account.
 
 ## Solo lettura, a due livelli
 
@@ -30,7 +35,7 @@ Ogni telefono guarda Home, Contatti, scheda del contatto, Agenda, Trattative e I
 
 ## Account di prova: i secret da riempire
 
-Un account per profilo; l'agente non vede mai la password: la scrive il browser (`type.py --secret`) e il processo
+Un account per telefono con lo stesso profilo (quattro profili in uso: Direzione, Responsabile Commerciale, due Inside Sales); l'agente non vede mai la password: la scrive il browser (`type.py --secret`) e il processo
 dell'agente non la riceve. A ogni telefono arriva solo la coppia del suo profilo.
 
 | Secret | Contenuto |
@@ -41,9 +46,11 @@ dell'agente non la riceve. A ogni telefono arriva solo la coppia del suo profilo
 | `GCASA_RESPONSABILE_COMMERCIALE_PASSWORD` | la sua password |
 | `GCASA_INSIDE_SALES_EMAIL` | e-mail dell'account di prova Inside Sales |
 | `GCASA_INSIDE_SALES_PASSWORD` | la sua password |
+| `GCASA_INSIDE_SALES_2_EMAIL` | e-mail del secondo account di prova Inside Sales |
+| `GCASA_INSIDE_SALES_2_PASSWORD` | la sua password |
 
 Si riempiono dalla cartella del repo, senza mostrare il valore: `gh secret set GCASA_DIREZIONE_EMAIL` (chiede il valore
-a terminale), e così per gli altri cinque. Senza un account il telefono lo dice nel referto come primo difetto e
+a terminale), e così per gli altri sette. Con i dati inventati della prova sono gli account e la password della prova, non quelli di una persona. Senza un account il telefono lo dice nel referto come primo difetto e
 prova solo le pagine che non chiedono l'accesso. `CLAUDE_CODE_OAUTH_TOKEN` (il modello) è già impostato: non si tocca.
 
 ## Referti cifrati
@@ -59,7 +66,7 @@ perché i log di un repo pubblico sono pubblici. La chiave privata resta su ques
 ## Lanciare il giro
 
 ```bash
-gh workflow run agent-testers.yml -R Thomas-Piva/gcasa-mobile-testers   # i default sono già GCasa
+gh workflow run agent-testers.yml -R Thomas-Piva/gcasa-mobile-testers -f web_url=https://<il tunnel>   # il resto è già GCasa
 gh run watch -R Thomas-Piva/gcasa-mobile-testers
 bash scripts/collect.sh <run id>                                        # decifra, scrive runs/<id>/SUMMARY.md
 ```
@@ -77,5 +84,6 @@ sicurezza per telefono, non un obiettivo: un telefono fermato da quel tetto non 
 - «Testo grande» è la pagina ingrandita al 130 % (il sito vede un telefono più stretto), non il testo di sistema di
   iOS o Android. Trova i testi tagliati e i bottoni spinti fuori schermo; non prova il Dynamic Type.
 - Niente «aggiungi a Home» né installazione della PWA: si provano a mano su un telefono vero.
-- Su produzione l'account di prova vede i dati veri dell'agenzia, e il modello li legge nelle schermate. Per una prova
-  con dati finti serve un ambiente di prova: si cambia solo `web_url` (`-f web_url=https://…`).
+- Mai sulla produzione: lì un account di prova vedrebbe i dati veri dell'agenzia e il modello li leggerebbe nelle schermate.
+  Per questo il giro va sulla copia con dati inventati; l'indirizzo del tunnel è un input del giro e un repo pubblico
+  mostra gli input: il tunnel deve vivere solo per il giro, e la copia contiene solo dati inventati.

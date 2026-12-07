@@ -223,12 +223,12 @@ class GCasa(unittest.TestCase):
     """The run of the tester repo of GCasa: a web app, four phones, read only, a test account per profile."""
 
     PHONES = ["gcasa-and-piccolo", "gcasa-and-testo-grande", "gcasa-ios-piccolo", "gcasa-ios-testo-grande"]
-    PROFILES = ["DIREZIONE", "RESPONSABILE_COMMERCIALE", "INSIDE_SALES"]
+    PROFILES = ["DIREZIONE", "RESPONSABILE_COMMERCIALE", "INSIDE_SALES", "INSIDE_SALES_2"]
 
-    def test_default_run_is_the_four_web_phones_on_the_production_address(self):
+    def test_default_run_is_the_four_web_phones_and_no_address_so_production_is_never_the_default(self):
         self.assertEqual(default_of("web_personas").split(","), self.PHONES)
         self.assertEqual((default_of("android_personas"), default_of("ios_personas")), ("none", "none"))
-        self.assertEqual(default_of("web_url"), "https://16-22-176-49.sslip.io")
+        self.assertEqual(default_of("web_url"), "")  # the address of the temporary copy is given at each run (-f web_url=…)
         self.assertEqual(default_of("brief"), "briefs/gcasa.md")
         self.assertEqual(default_of("model"), "sonnet")
         self.assertTrue((ROOT / "briefs/gcasa.md").is_file())
@@ -241,9 +241,13 @@ class GCasa(unittest.TestCase):
         self.assertEqual({p: r["text_scale"] for p, r in by_id.items()},
                          {"gcasa-and-piccolo": "1", "gcasa-and-testo-grande": "1.3", "gcasa-ios-piccolo": "1", "gcasa-ios-testo-grande": "1.3"})
 
-    def test_every_profile_signs_in_with_at_least_one_phone(self):
-        logins = {r["login"] for r in rows("web", ",".join(self.PHONES))}
-        self.assertEqual(logins, {p.lower() for p in self.PROFILES})
+    def test_every_profile_signs_in_with_at_least_one_phone_and_no_two_phones_share_an_account(self):
+        logins = [r["login"] for r in rows("web", ",".join(self.PHONES))]
+        self.assertEqual(set(logins), {p.lower() for p in self.PROFILES})
+        self.assertEqual(len(logins), len(set(logins)), "two phones at once on one account would sign each other out")
+
+    def test_the_prova_opens_on_the_sign_in_page(self):
+        self.assertIn('COOKIES: "prova=fuori"', job("web"))
 
     def test_the_job_gets_the_account_of_its_profile_and_nothing_else(self):
         web = job("web")
@@ -255,7 +259,7 @@ class GCasa(unittest.TestCase):
         self.assertNotIn("GCASA_", "".join(l for l in WORKFLOW.splitlines() if "LOGIN_" not in l and "secrets.GCASA_" in l))
         self.assertIn('READ_ONLY: "true"', web)
         self.assertIn("sign-in/email", web)
-        self.assertEqual(sorted(set(re.findall(r"secrets\.(GCASA_[A-Z_]+)", WORKFLOW))),
+        self.assertEqual(sorted(set(re.findall(r"secrets\.(GCASA_[A-Z0-9_]+)", WORKFLOW))),
                          sorted(f"GCASA_{p}_{part}" for p in self.PROFILES for part in ("EMAIL", "PASSWORD")))
 
     def test_the_agent_process_does_not_get_the_account_and_has_a_budget_net(self):

@@ -179,6 +179,16 @@ class LargeText(unittest.TestCase):
                 browser.text_scale({"TEXT_SCALE": bad})
 
 
+class SiteCookies(unittest.TestCase):
+    def test_cookies_of_the_env_are_cookies_of_the_site(self):
+        env = {"WEB_URL": "https://site.test/", "COOKIES": "prova=fuori; theme=dark ;; =x; novalue"}
+        self.assertEqual(
+            browser.site_cookies(env),
+            [{"name": "prova", "value": "fuori", "url": "https://site.test/"}, {"name": "theme", "value": "dark", "url": "https://site.test/"}],
+        )
+        self.assertEqual(browser.site_cookies({"WEB_URL": "https://site.test/"}), [])
+
+
 class TestAccount(unittest.TestCase):
     """GCasa: the browser types the test account, the agent gets an answer with no value in it."""
 
@@ -387,13 +397,13 @@ class RealBrowser(unittest.TestCase):
 
 
 GCASA_PAGE = """<!doctype html><meta name=viewport content="width=device-width">
-<body style="margin:0;font:16px sans-serif"><p id=w></p>
+<body style="margin:0;font:16px sans-serif"><p id=w></p><p id=c></p>
 <label>E-mail <input id=e type=email style="width:200px;height:40px"></label>
 <label>Password <input id=p type=password style="width:200px;height:40px"></label>
 <button onclick="post('/api/api/auth/sign-in/email')" style="height:48px">Sign in</button>
 <button onclick="post('/api/contatti')" style="height:48px">Save</button>
 <button onclick="fetch('/api/contatti')" style="height:48px">Read</button>
-<script>w.textContent = 'w=' + innerWidth;
+<script>w.textContent = 'w=' + innerWidth; c.textContent = 'c=' + document.cookie;
 const post = (path) => fetch(path, {method: 'POST', body: '{}'}).catch(() => {});</script></body>"""
 
 
@@ -436,6 +446,7 @@ class GCasaBrowser(unittest.TestCase):
             WEB_URL=f"http://127.0.0.1:{site.server_address[1]}/",
             RUNNER_TEMP=str(tmp),
             TEXT_SCALE="1.3",
+            COOKIES="prova=fuori",
             READ_ONLY="true",
             WRITE_ALLOW=r"^/api/api/auth/sign-in/email$",
             LOGIN_EMAIL="tester@example.test",
@@ -459,6 +470,7 @@ class GCasaBrowser(unittest.TestCase):
                 time.sleep(1)
             first = tool("scripts/web/screen.py", str(tmp), "01")
             self.assertIn("w=317", first)  # 412 px at 130 %: the site sees 317 CSS pixels
+            self.assertIn("c=prova=fuori", first)  # the cookie was there before the first page
             tool("scripts/web/gesture.sh", "tap", *centre(first, '- field "E-mail'))
             self.assertIn("typed", tool("scripts/web/type.py", "--secret", "email"))
             tool("scripts/web/gesture.sh", "tap", *centre(first, '- field "Password'))

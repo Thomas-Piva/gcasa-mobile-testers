@@ -13,7 +13,9 @@ BLOCK_HOSTS, RECORD_VIDEO, PERSONA. WEB_PORT (default 9333) for both sides.
 Also for serve (GCasa): TEXT_SCALE (1.3 = the page zoomed to 130 %: the site sees a phone that many times
 narrower, as with large text), READ_ONLY=true (a request that writes to the site under test is refused, but
 for the paths that match the regex WRITE_ALLOW: the sign-in), LOGIN_EMAIL and LOGIN_PASSWORD (the test account,
-typed by `type.py --secret email|password`: the agent never reads their values).
+typed by `type.py --secret email|password`: the agent never reads their values), COOKIES ("name=value; name=value":
+cookies of the site under test, set before its first page: the prova of GCasa opens signed in as the Direzione
+unless `prova=fuori` says that only a real sign-in counts).
 Requests and WebSockets to BLOCK_HOSTS are aborted; a link that tried to open one is reported with
 its URL. Playwright routes only see the first URL of a redirect: the workflow also blocks the hosts
 in /etc/hosts and the firewall.
@@ -68,6 +70,16 @@ def text_scale(env):
     if not 0.5 <= scale <= 3:
         raise SystemExit(f"TEXT_SCALE must be a number from 0.5 to 3, not {env.get('TEXT_SCALE')!r}")
     return scale
+
+
+def site_cookies(env):
+    """COOKIES of the env ("name=value; name=value") as cookies of the site under test (WEB_URL)."""
+    cookies = []
+    for part in (env.get("COOKIES") or "").split(";"):
+        name, sep, value = part.strip().partition("=")
+        if sep and name:
+            cookies.append({"name": name, "value": value, "url": env["WEB_URL"]})
+    return cookies
 
 
 SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
@@ -135,6 +147,8 @@ class Browser:
             )
         self.browser = getattr(pw, self.engine).launch(headless=True)
         self.context = self.browser.new_context(**opts)
+        if site_cookies(env):
+            self.context.add_cookies(site_cookies(env))
         if self.hosts:
             blocked = lambda url: host_blocked(url, self.hosts)  # noqa: E731
             self.context.route(blocked, self._block)

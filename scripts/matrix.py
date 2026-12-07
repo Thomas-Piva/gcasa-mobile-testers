@@ -6,7 +6,7 @@ import os
 
 COLOR_FILTERS = ("protanopia", "deuteranopia", "tritanopia")
 NETWORK_CONDITIONS = ("slow", "flaky")
-LOGIN_PROFILES = ("", "direzione", "responsabile_commerciale", "inside_sales")  # the profiles of GCasa ("" = no sign-in)
+LOGIN_PROFILES = ("", "direzione", "responsabile_commerciale", "inside_sales", "inside_sales_2")  # the accounts of GCasa ("" = no sign-in); two phones at once with the same profile use two accounts
 
 platform = os.environ.get("PLATFORM", "android")
 wanted = [p.strip() for p in os.environ.get("PERSONAS", "").split(",") if p.strip()]
