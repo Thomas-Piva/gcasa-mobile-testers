@@ -374,5 +374,65 @@
     "locale": "it-IT",
     "geo": [45.8566, 9.3977],
     "device": {"name": "iPhone 15 Pro Max, Safari (WebKit), large text (page at 130 %)", "emulate": "iPhone 15 Pro Max", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-foto-s8-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Mini round of the phone, without changing anything, on ONE thing: photos and previews (slice E «Foto e anteprime»). After the sign-in and the Home, look at every place a photo of a property appears (the Home «Il prossimo passo», Immobili as cards and as a table, the side panel and the page of one property), then the Archivio (a folder of a property, the thumbnails, one file opened in the viewer, the arrows to the next and the previous file, the way back), then WhatsApp (the photo of a contact in the list of chats and in one chat, never written to). For each place say: it loads at once, it loads late (after how many seconds), or it does not load (and what you see instead). Do not look at anything else unless it blocks you.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-foto-s8-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Mini round of the phone, without changing anything, on ONE thing: photos and previews (slice E «Foto e anteprime»). After the sign-in and the Home, look at every place a photo of a property appears (the Home «Il prossimo passo», Immobili as cards and as a table, the side panel and the page of one property), then the Archivio (a folder of a property, the thumbnails, one file opened in the viewer, the arrows to the next and the previous file, the way back), then WhatsApp (the photo of a contact in the list of chats and in one chat, never written to). For each place say: it loads at once, it loads late (after how many seconds), or it does not load (and what you see instead). Do not look at anything else unless it blocks you.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-foto-s8-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Mini round of the phone, without changing anything, on ONE thing: photos and previews (slice E «Foto e anteprime»). After the sign-in and the Home, look at every place a photo of a property appears (the Home «Il prossimo passo», Immobili as cards and as a table, the side panel and the page of one property), then the Archivio (a folder of a property, the thumbnails, one file opened in the viewer, the arrows to the next and the previous file, the way back), then WhatsApp (the photo of a contact in the list of chats and in one chat, never written to). For each place say: it loads at once, it loads late (after how many seconds), or it does not load (and what you see instead). Do not look at anything else unless it blocks you.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-foto-i13-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Mini round of the phone, without changing anything, on ONE thing: photos and previews (slice E «Foto e anteprime»). After the sign-in and the Home, look at every place a photo of a property appears (the Home «Il prossimo passo», Immobili as cards and as a table, the side panel and the page of one property), then the Archivio (a folder of a property, the thumbnails, one file opened in the viewer, the arrows to the next and the previous file, the way back), then WhatsApp (the photo of a contact in the list of chats and in one chat, never written to). For each place say: it loads at once, it loads late (after how many seconds), or it does not load (and what you see instead). Do not look at anything else unless it blocks you.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-foto-i13-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Mini round of the phone, without changing anything, on ONE thing: photos and previews (slice E «Foto e anteprime»). After the sign-in and the Home, look at every place a photo of a property appears (the Home «Il prossimo passo», Immobili as cards and as a table, the side panel and the page of one property), then the Archivio (a folder of a property, the thumbnails, one file opened in the viewer, the arrows to the next and the previous file, the way back), then WhatsApp (the photo of a contact in the list of chats and in one chat, never written to). For each place say: it loads at once, it loads late (after how many seconds), or it does not load (and what you see instead). Do not look at anything else unless it blocks you.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-foto-i13-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Mini round of the phone, without changing anything, on ONE thing: photos and previews (slice E «Foto e anteprime»). After the sign-in and the Home, look at every place a photo of a property appears (the Home «Il prossimo passo», Immobili as cards and as a table, the side panel and the page of one property), then the Archivio (a folder of a property, the thumbnails, one file opened in the viewer, the arrows to the next and the previous file, the way back), then WhatsApp (the photo of a contact in the list of chats and in one chat, never written to). For each place say: it loads at once, it loads late (after how many seconds), or it does not load (and what you see instead). Do not look at anything else unless it blocks you.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
   }
 ]

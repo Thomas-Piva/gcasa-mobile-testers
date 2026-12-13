@@ -88,6 +88,18 @@ stesso account, quindi sono quattro lanci in fila, ognuno con tre profili divers
 `gh workflow run agent-testers.yml -R Thomas-Piva/gcasa-mobile-testers -f web_url=https://<il tunnel> -f web_personas=<la riga>`.
 Il costo è di circa 0,45 $ a telefono (dodici: circa 5,4 $).
 
+## Mini-giro: foto e anteprime (13/12)
+
+Sei persone `gcasa-foto-<telefono>-<profilo>` (telefoni `s8` e `i13`; profili `dir`, `rc`, `is`) con la fetta E del brief: le foto degli
+immobili (Home, Immobili a schede e a tabella, pannello e pagina), l'Archivio (miniature e un file nel visualizzatore) e la foto dei
+contatti in WhatsApp. Serve la copia di prova con `URL_PUBBLICA_DELLA_PROVA` uguale all'indirizzo del tunnel (PR gcasa-crm #2830): senza,
+la prova scrive indirizzi `127.0.0.1` che un telefono non raggiunge e niente di tutto questo si carica. Due lanci in fila:
+
+| Lancio | `web_personas` |
+|---|---|
+| 1 | `gcasa-foto-s8-dir,gcasa-foto-i13-rc,gcasa-foto-s8-is` |
+| 2 | `gcasa-foto-i13-dir,gcasa-foto-s8-rc,gcasa-foto-i13-is` |
+
 ## Costo
 
 Il modello fa pagare l'uso, non i runner (gratis su un repo pubblico). Nelle prove del modello un telefono costa circa

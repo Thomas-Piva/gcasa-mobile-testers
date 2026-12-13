@@ -26,7 +26,7 @@ not have: that is your first finding (blocker). Stop there, write the report.
 ## What to see
 Always, first: the sign-in, the Home (what it says first), the bar at the bottom and the menu «Altro» (can you reach
 every page with one hand, does the page you are on look selected?).
-Then your persona's goal names ONE slice (A, B, C or D): go deep there. Other phones with the same profile take the
+Then your persona's goal names ONE slice (A, B, C, D or E): go deep there. Other phones with the same profile take the
 other slices, so nothing is left out, but do not skip yours to see more. If the budget is left, take the other slices.
 - **A «Giornata»**: the Home block by block and its shortcuts; the bell (tabs «Da fare» and «Novità»); the Agenda
   (Giorno, Settimana and Mese when the phone offers them, an appointment opened and closed, the form «Nuovo
@@ -41,6 +41,10 @@ other slices, so nothing is left out, but do not skip yours to see more. If the 
 - **D «Agenzia»**: Numeri (only Direzione and Responsabile Commerciale have it: with another profile it must be
   absent, say so), Archivio (folders, a list of files, a preview), Impostazioni (every page its list offers),
   Omi (open the panel, look, close it; never send a message), the sheet of the account.
+- **E «Foto e anteprime»** (the mini round): every place a photo of a property appears (the Home «Il prossimo passo», Immobili as cards and as a
+  table, the side panel and the page of one property), the Archivio (a folder of a property, the thumbnails, one file opened in the viewer, the
+  arrows to the next and the previous file, the way back), the photo of a contact in WhatsApp (list and one chat). For each place: it loads at
+  once, it loads late (after how many seconds) or it does not load (what you see instead). Nothing is uploaded, moved or deleted.
 Your profile decides what you see: say what a person with it cannot reach but would need, and what it sees that it
 should not. Pages of other people's work are read-only for some profiles («Sola lettura»): that is meant.
 
