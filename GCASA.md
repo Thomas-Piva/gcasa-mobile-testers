@@ -100,6 +100,19 @@ la prova scrive indirizzi `127.0.0.1` che un telefono non raggiunge e niente di 
 | 1 | `gcasa-foto-s8-dir,gcasa-foto-i13-rc,gcasa-foto-s8-is` |
 | 2 | `gcasa-foto-i13-dir,gcasa-foto-s8-rc,gcasa-foto-i13-is` |
 
+## Giro che scrive: il lavoro di ogni giorno sulla copia (13/12)
+
+Sei persone `gcasa-scrive-<telefono>-<profilo>` (telefoni `s8` e `i13`; profili `dir`, `rc`, `is`) con il brief `briefs/gcasa-scrive.md`:
+nuovo contatto, esito di una chiamata, richiamo e «Rimanda…», nuovo immobile, trattativa, appuntamento, tre domande a Omi. Scrivono
+SOLO se il lancio ha `-f brief=briefs/gcasa-scrive.md` e `web_url` è un tunnel veloce (`.trycloudflare.com`, una copia con dati
+inventati): in ogni altro caso il workflow resta in sola lettura (`READ_ONLY`). Su questa copia Omi è un modello finto: si giudica il
+pannello, non la risposta. Dal #2841 la copia va avviata con `PROVA_SENZA_OBBLIGO_2FA=1`. Due lanci in fila:
+
+| Lancio | `web_personas` |
+|---|---|
+| 1 | `gcasa-scrive-s8-dir,gcasa-scrive-i13-rc,gcasa-scrive-s8-is` |
+| 2 | `gcasa-scrive-i13-dir,gcasa-scrive-s8-rc,gcasa-scrive-i13-is` |
+
 ## Costo
 
 Il modello fa pagare l'uso, non i runner (gratis su un repo pubblico). Nelle prove del modello un telefono costa circa
