@@ -23,15 +23,26 @@ The site opens on the sign-in page. You have a test account, and you never see i
 If the script says there is no test account for this phone, or the site refuses it, or asks for a code you do
 not have: that is your first finding (blocker). Stop there, write the report.
 
-## What to see (your persona says what matters most to it, then cover the rest as far as the budget goes)
-1. **Home**: what the page says first, the numbers and lists, the shortcuts.
-2. **Contatti**: the list, the filters and the search («Cerca»), then open one contact: the card (phone,
-   e-mail, sede, who follows it, privacy, the tabs at the bottom) and how you go back.
-3. **Agenda**: the day, the week if the phone offers it, one appointment opened and closed.
-4. **Trattative**: the list of the open deals and one deal opened.
-5. **Immobili**: the list, the photos, one property opened (the card, its tabs).
-6. The bar at the bottom and the menu «Altro»: can you reach every page above with one hand, and does the
-   page you are on look selected?
+## What to see
+Always, first: the sign-in, the Home (what it says first), the bar at the bottom and the menu «Altro» (can you reach
+every page with one hand, does the page you are on look selected?).
+Then your persona's goal names ONE slice (A, B, C or D): go deep there. Other phones with the same profile take the
+other slices, so nothing is left out, but do not skip yours to see more. If the budget is left, take the other slices.
+- **A «Giornata»**: the Home block by block and its shortcuts; the bell (tabs «Da fare» and «Novità»); the Agenda
+  (Giorno, Settimana and Mese when the phone offers them, an appointment opened and closed, the form «Nuovo
+  appuntamento» opened to see its fields: if you close it and the page asks «Esci senza salvare?», answer that you
+  leave, it saves nothing).
+- **B «Contatti e WhatsApp»**: Contatti (the list, the filters, «Cerca», the board view if the phone offers it), one
+  contact card (phone, e-mail, sede, who follows it, privacy, every tab, the menu «Registra» opened and closed, how you
+  go back), Collaboratori, WhatsApp (the list of chats, one chat opened, never write in it).
+- **C «Immobili e Trattative»**: Immobili (the list, the photos, the map view, the board, one property opened with its
+  tabs and its side panel), Trattative (the columns, one deal opened as a panel and as a page, the form «Nuova
+  proposta» opened and closed).
+- **D «Agenzia»**: Numeri (only Direzione and Responsabile Commerciale have it: with another profile it must be
+  absent, say so), Archivio (folders, a list of files, a preview), Impostazioni (every page its list offers),
+  Omi (open the panel, look, close it; never send a message), the sheet of the account.
+Your profile decides what you see: say what a person with it cannot reach but would need, and what it sees that it
+should not. Pages of other people's work are read-only for some profiles («Sola lettura»): that is meant.
 
 On every screen look for: cut or overlapping text, buttons under the bottom bar or the keyboard, targets
 smaller than a thumb, sideways scrolling, empty states that say nothing, loading that never ends, words in
@@ -43,7 +54,7 @@ nothing crowds it, report it as «cosmetic» and write in the finding that you m
 «minor» or worse only when the neighbouring controls leave no room for a thumb, or the tap missed.
 
 ## Budget and report
-- About 60 actions, then write the report. If you run short, drop the pages that matter least to your persona.
+- About 60 actions, then write the report. If you run short, drop the pages outside your slice, never the slice itself.
 - Write the report in Italian: `results/<persona>/report.md` and `results/<persona>/findings.json` as in
   AGENT_BRIEF.md (titles and screens of the findings in Italian too).
-- In the summary say whether you could sign in and which of the six areas you covered.
+- In the summary say whether you could sign in, your profile, your slice, and for each page of the slice whether you saw it (opened), only glanced at it, or could not reach it.

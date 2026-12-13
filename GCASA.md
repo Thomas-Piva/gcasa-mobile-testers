@@ -71,6 +71,23 @@ gh run watch -R Thomas-Piva/gcasa-mobile-testers
 bash scripts/collect.sh <run id>                                        # decifra, scrive runs/<id>/SUMMARY.md
 ```
 
+## Giro completo: 3 profili su 4 telefoni (13/12)
+
+Dodici persone `gcasa-giro-<telefono>-<profilo>` (telefoni `s8`, `p7`, `i13`, `i15`; profili `dir`, `rc`, `is`): ogni profilo
+passa sui quattro telefoni e ogni persona ha una fetta del brief (A Giornata, B Contatti e WhatsApp, C Immobili e Trattative,
+D Agenzia), così i quattro telefoni dello stesso profilo coprono tutte le sezioni. Due telefoni insieme non possono avere lo
+stesso account, quindi sono quattro lanci in fila, ognuno con tre profili diversi:
+
+| Lancio | `web_personas` |
+|---|---|
+| 1 | `gcasa-giro-s8-dir,gcasa-giro-p7-rc,gcasa-giro-i13-is` |
+| 2 | `gcasa-giro-p7-dir,gcasa-giro-i13-rc,gcasa-giro-i15-is` |
+| 3 | `gcasa-giro-i13-dir,gcasa-giro-i15-rc,gcasa-giro-s8-is` |
+| 4 | `gcasa-giro-i15-dir,gcasa-giro-s8-rc,gcasa-giro-p7-is` |
+
+`gh workflow run agent-testers.yml -R Thomas-Piva/gcasa-mobile-testers -f web_url=https://<il tunnel> -f web_personas=<la riga>`.
+Il costo è di circa 0,45 $ a telefono (dodici: circa 5,4 $).
+
 ## Costo
 
 Il modello fa pagare l'uso, non i runner (gratis su un repo pubblico). Nelle prove del modello un telefono costa circa

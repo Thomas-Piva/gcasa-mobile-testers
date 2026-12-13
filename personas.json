@@ -254,5 +254,125 @@
     "locale": "it-IT",
     "geo": [45.8566, 9.3977],
     "device": {"name": "iPhone 15 Pro Max, Safari (WebKit), large text (page at 130 %)", "emulate": "iPhone 15 Pro Max", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-giro-s8-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice A «Giornata»: the Home block by block, the bell with its two tabs (Da fare, Novità), the Agenda (Giorno, Settimana and Mese when the phone offers them, one appointment opened and closed, the «Nuovo appuntamento» form opened to see its fields and closed without saving). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-giro-s8-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice B «Contatti e WhatsApp»: Contatti (list, filters, search, the board view if the phone offers it, one contact card with all its tabs and the menu «Registra» opened and closed), Collaboratori, WhatsApp (the list of chats, one chat opened, never written to). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-giro-s8-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice C «Immobili e Trattative»: Immobili (list, the map view, the board, one property card with its tabs and its side panel), Trattative (the columns, one deal opened as panel and as page, the «Nuova proposta» form opened and closed without saving). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-giro-p7-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses an Android phone with large text and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice B «Contatti e WhatsApp»: Contatti (list, filters, search, the board view if the phone offers it, one contact card with all its tabs and the menu «Registra» opened and closed), Collaboratori, WhatsApp (the list of chats, one chat opened, never written to). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Pixel 7, Chrome (Chromium), large text (page at 130 %)", "emulate": "Pixel 7", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-giro-p7-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses an Android phone with large text and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice C «Immobili e Trattative»: Immobili (list, the map view, the board, one property card with its tabs and its side panel), Trattative (the columns, one deal opened as panel and as page, the «Nuova proposta» form opened and closed without saving). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Pixel 7, Chrome (Chromium), large text (page at 130 %)", "emulate": "Pixel 7", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-giro-p7-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses an Android phone with large text and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice D «Agenzia»: Numeri (only the Direzione and the Responsabile Commerciale have it: with another profile say that it is absent and go on), Archivio (folders, a list of files, one preview), Impostazioni (open every page the list offers and come back), Omi (open the panel and look at it, close it, never send a message), the menu «Altro» and the sheet of the account. Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Pixel 7, Chrome (Chromium), large text (page at 130 %)", "emulate": "Pixel 7", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-giro-i13-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice C «Immobili e Trattative»: Immobili (list, the map view, the board, one property card with its tabs and its side panel), Trattative (the columns, one deal opened as panel and as page, the «Nuova proposta» form opened and closed without saving). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-giro-i13-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice D «Agenzia»: Numeri (only the Direzione and the Responsabile Commerciale have it: with another profile say that it is absent and go on), Archivio (folders, a list of files, one preview), Impostazioni (open every page the list offers and come back), Omi (open the panel and look at it, close it, never send a message), the menu «Altro» and the sheet of the account. Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-giro-i13-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice A «Giornata»: the Home block by block, the bell with its two tabs (Da fare, Novità), the Agenda (Giorno, Settimana and Mese when the phone offers them, one appointment opened and closed, the «Nuovo appuntamento» form opened to see its fields and closed without saving). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-giro-i15-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses an iPhone with large text and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice D «Agenzia»: Numeri (only the Direzione and the Responsabile Commerciale have it: with another profile say that it is absent and go on), Archivio (folders, a list of files, one preview), Impostazioni (open every page the list offers and come back), Omi (open the panel and look at it, close it, never send a message), the menu «Altro» and the sheet of the account. Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 15 Pro Max, Safari (WebKit), large text (page at 130 %)", "emulate": "iPhone 15 Pro Max", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-giro-i15-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses an iPhone with large text and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice A «Giornata»: the Home block by block, the bell with its two tabs (Da fare, Novità), the Agenda (Giorno, Settimana and Mese when the phone offers them, one appointment opened and closed, the «Nuovo appuntamento» form opened to see its fields and closed without saving). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 15 Pro Max, Safari (WebKit), large text (page at 130 %)", "emulate": "iPhone 15 Pro Max", "theme": "light", "text_scale": 1.3}
+  },
+  {
+    "id": "gcasa-giro-i15-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses an iPhone with large text and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Complete round of the phone for this profile, without changing anything. After the sign-in and the Home, go deep in slice B «Contatti e WhatsApp»: Contatti (list, filters, search, the board view if the phone offers it, one contact card with all its tabs and the menu «Registra» opened and closed), Collaboratori, WhatsApp (the list of chats, one chat opened, never written to). Then, if the budget allows, the other pages of the profile.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 15 Pro Max, Safari (WebKit), large text (page at 130 %)", "emulate": "iPhone 15 Pro Max", "theme": "light", "text_scale": 1.3}
   }
 ]
