@@ -434,5 +434,65 @@
     "locale": "it-IT",
     "geo": [45.8566, 9.3977],
     "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-scrive-s8-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Everyday work of this profile on a COPY with invented data, writing allowed as the brief says: after the sign-in and the Home, do the seven flows of the brief in order (new contact, outcome of a call, reminder and «Rimanda…», new property, deal, appointment, three questions to Omi) as far as your profile has them. Everything you create starts with «Test E2E». Never press anything that calls or sends.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-scrive-s8-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Everyday work of this profile on a COPY with invented data, writing allowed as the brief says: after the sign-in and the Home, do the seven flows of the brief in order (new contact, outcome of a call, reminder and «Rimanda…», new property, deal, appointment, three questions to Omi) as far as your profile has them. Everything you create starts with «Test E2E». Never press anything that calls or sends.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-scrive-s8-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses a small Android phone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Everyday work of this profile on a COPY with invented data, writing allowed as the brief says: after the sign-in and the Home, do the seven flows of the brief in order (new contact, outcome of a call, reminder and «Rimanda…», new property, deal, appointment, three questions to Omi) as far as your profile has them. Everything you create starts with «Test E2E». Never press anything that calls or sends.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "Galaxy S8, Chrome (Chromium), small phone", "emulate": "Galaxy S8", "theme": "light"}
+  },
+  {
+    "id": "gcasa-scrive-i13-dir",
+    "platform": "web",
+    "login": "direzione",
+    "profile": "Head of a family real estate agency, 58, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Everyday work of this profile on a COPY with invented data, writing allowed as the brief says: after the sign-in and the Home, do the seven flows of the brief in order (new contact, outcome of a call, reminder and «Rimanda…», new property, deal, appointment, three questions to Omi) as far as your profile has them. Everything you create starts with «Test E2E». Never press anything that calls or sends.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-scrive-i13-rc",
+    "platform": "web",
+    "login": "responsabile_commerciale",
+    "profile": "Sales manager of a real estate agency, 41, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Everyday work of this profile on a COPY with invented data, writing allowed as the brief says: after the sign-in and the Home, do the seven flows of the brief in order (new contact, outcome of a call, reminder and «Rimanda…», new property, deal, appointment, three questions to Omi) as far as your profile has them. Everything you create starts with «Test E2E». Never press anything that calls or sends.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
+  },
+  {
+    "id": "gcasa-scrive-i13-is",
+    "platform": "web",
+    "login": "inside_sales",
+    "profile": "Inside sales of a real estate agency in northern Italy, 34, reads Italian, uses a small iPhone and wants every page of the gestionale to work for what the profile does.",
+    "goal": "Everyday work of this profile on a COPY with invented data, writing allowed as the brief says: after the sign-in and the Home, do the seven flows of the brief in order (new contact, outcome of a call, reminder and «Rimanda…», new property, deal, appointment, three questions to Omi) as far as your profile has them. Everything you create starts with «Test E2E». Never press anything that calls or sends.",
+    "locale": "it-IT",
+    "geo": [45.8566, 9.3977],
+    "device": {"name": "iPhone 13 Mini, Safari (WebKit), small phone", "emulate": "iPhone 13 Mini", "theme": "light"}
   }
 ]
