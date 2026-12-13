@@ -39,9 +39,10 @@ that is your first finding (blocker). Stop there, write the report.
 5. **Deal**: «Nuova proposta» on a property (if your profile has Trattative): fill it, save, open the deal as a panel and as a
    page. Do the counters of the tab and of the menu match what the list shows?
 6. **Agenda**: a new appointment for your contact or property, open it, move it, look at Giorno, Settimana, Mese.
-7. **Omi**: ask THREE questions about how to do something («Come registro un esito?», «Come elimino un contatto?», «Come apro
-   una trattativa?»). Only ask: never press an action Omi proposes. Say if the answer matches what your profile can really do
-   (a button it names that does not exist, a rule your profile does not have), and if it shows raw symbols (backticks, asterisks).
+7. **Omi**: open the panel and ask THREE questions about how to do something («Come registro un esito?», «Come elimino un contatto?», «Come apro
+   una trattativa?»). On this copy Omi is a MOCK: it answers the same sentence about searching, whatever you ask. Do not judge the
+   content of the answer (it is not the real one); judge the panel: does it open and close, does the keyboard cover the field, is the
+   answer readable, are there raw symbols (backticks, asterisks), can you go on working after. Only ask: never press an action Omi proposes.
 
 On every step look for: wrong or double data, dates that move without a warning (a Sunday becoming a Monday), counters that
 disagree with the list, texts with a wrong plural or case, a button offered to a profile that then refuses, cut or covered text,
