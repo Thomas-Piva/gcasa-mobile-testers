@@ -50,9 +50,6 @@ on:
       ref:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
         default: ""
-      web_scrive:
-        description: "GCasa: let the phones WRITE on the site under test (briefs/gcasa-scrive.md). Honoured only when web_url is a quick tunnel (.trycloudflare.com: a copy with invented data); on any other address the run stays read only"
-        default: "false"
       brief:
         description: Agent brief file (GCasa - briefs/gcasa.md, read only, the six pages, the report in Italian)
         default: briefs/gcasa.md
@@ -555,7 +552,9 @@ jobs:
           # The prova of GCasa opens signed in as the Direzione unless this cookie says that only a real sign-in counts:
           # the phones start from the sign-in page and enter with the account of their profile.
           COOKIES: "prova=fuori"
-          READ_ONLY: ${{ inputs.web_scrive == 'true' && contains(inputs.web_url, '.trycloudflare.com') && 'false' || 'true' }}
+          # A run that may write: only with the write brief AND a quick tunnel address (.trycloudflare.com: a copy with invented data). Any other brief or address stays read only.
+          # (No input of its own: GitHub allows 25 inputs for workflow_dispatch and the workflow already has them.)
+          READ_ONLY: ${{ inputs.brief == 'briefs/gcasa-scrive.md' && contains(inputs.web_url, '.trycloudflare.com') && 'false' || 'true' }}
           WRITE_ALLOW: '^/api/api/auth/sign-in/email$'
           # The test account of the profile of this persona: only its pair reaches the job, and the browser types it
           # (scripts/web/type.py --secret), so the agent never reads it. The secrets are made by hand at the release.
